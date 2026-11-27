@@ -1,0 +1,569 @@
+body {
+    margin: 0;
+    background-color: #FDFBF7; /* Krem arka plan */
+    color: #222222;            /* Koyu antrasit metin */
+    font-family: Arial, sans-serif;
+}
+
+/* ÜST BANT */
+.ust-bant { /* üst bantta bulunan ücretsiz kargo alanının cssi*/
+    background-color: #222222;
+    color: #e0cb92ec;
+    text-align: center;
+    padding: 10px;
+    font-size: 15px;
+}
+
+/* HEADER (LOGO + MENÜ KAPSAYICISI) */
+.ust-menu {
+    display: flex;              /* Logo ve menüyü yan yana getirir */
+    align-items: center;        /* Dikeyde ortalar */
+    gap: 50px;                  /* Logo ile menü arasına 50px boşluk koyar */
+    padding: 15px 50px;
+    border-bottom: 1px solid #E6DEC8; /* Altına ince mat altın/bej çizgi */
+}
+
+/* LOGO AYARI */
+.logo img {
+    height: 110px;               /* Logonun yüksekliğini ayarlar */
+    display: block;
+    mix-blend-mode: multiply;   /* Logonun beyaz arka planını krem zemine yedirir */
+ilter: brightness(1.04) contrast(1.05);    /* Kenardaki çok açık gri tonları tamamen beyaza çekip izi yok eder */
+}
+
+/* ANA MENÜ LİSTESİ */
+.menu {
+    margin-right: auto;
+}
+.menu > ul {
+    list-style: none;           /* Liste noktalarını siler */
+    margin: 0;
+    padding: 0;
+    display: flex;              /* Ana kategorileri yan yana dizer */
+    gap: 50px;                  /* Kategoriler arası boşluk */
+}
+
+.menu a {
+    text-decoration: none;      /* Link alt çizgisini siler */
+    color: #222222;
+    font-size: 20px;
+    font-weight: 500; /*menüdeki yazıların kalınlığı*/
+    letter-spacing: 0.5px;
+    padding: 20px 0;
+    display: block;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #C5A059;             /* Üzerine gelince mat altın rengi olur */
+}
+
+/* AÇILIR MENÜ (DROPDOWN) MANTIĞI */
+.acilir-menu {
+    position: relative;         /* Alt menünün bu kutuya göre hizalanmasını sağlar */
+}
+
+.alt-menu {
+    display: none;              /* Başlangıçta alt menüyü gizler */
+    position: absolute;         /* Sayfa düzenini bozmadan havada açılır */
+    top: 100%;                  /* Ana kelimenin tam altından başlar */
+    left: 0;
+    background-color: #FDFBF7;
+    border: 1px solid #C5A059;  /* Mat altın çerçeve */
+    min-width: 200px;           /* Açılan kutunun genişliği */
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    z-index: 100;               /* Diğer elemanların üstünde görünmesini sağlar */
+}
+
+/* Fare ana kategorinin (.acilir-menu) üzerine gelince .alt-menu görünür olur */
+.acilir-menu:hover .alt-menu {
+    display: block;
+}
+
+.alt-menu li a {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.alt-menu li a:hover {
+    background-color: #F4EFE4;  /* Alt seçenekte hafif krem vurgu */
+    color: #C5A059;
+}
+/* SAĞ TARAF: ARAMA VE SEPET */
+.sag-alan {
+    display: flex;          /* Arama ve sepeti yan yana dizer */
+    align-items: center;    /* Dikeyde aynı hizaya getirir */
+    gap: 15px;              /* Aralarına 15 piksel boşluk koyar */
+}
+
+/* ARAMA KISMI */
+.arama {
+    display: flex;          /* Yazı kutusu ve butonu bitişik yan yana tutar */
+}
+
+.arama input {
+    padding: 8px;               /* Kutunun içine 8 piksel boşluk verir */
+    border: 1px solid #C5A059;  /* Mat altın çerçeve çizer */
+    background-color: #ffffff;  /* İçini beyaz yapar */
+    outline: none;
+}
+
+.arama button {
+    padding: 8px 12px;          /* İç boşluk verir */
+    background-color: #C5A059;  /* Arka planını mat altın yapar */
+    color: #ffffff;             /* Yazısını beyaz yapar */
+    border: none;               /* Çerçeveyi kaldırır */
+    cursor: pointer;            /* Üzerine gelince el işareti çıkarır */
+}
+
+/* SEPET KISMI */
+.sepet-kutu {
+    position: relative;         /* Açılacak pencerenin bu kutuya göre hizalanmasını sağlar */
+}
+
+.sepet-link {
+    display: block;             /* Linki düzgün bir kutu haline getirir */
+    text-decoration: none;      /* Alt çizgiyi kaldırır */
+    background-color: #222222;  /* Arka planını koyu antrasit yapar */
+    color: #C5A059;             /* Yazı rengini mat altın yapar */
+    padding: 8px 12px;          /* İç boşluk verir */
+    font-size: 14px;            /* Yazı boyutunu ayarlar */
+    font-weight: bold;          /* Yazıyı kalın yapar */
+}
+
+/* AÇILIR SEPET PENCERESİ */
+.sepet-liste {
+    display: none;              /* Başlangıçta gizler */
+    position: absolute;         /* Sayfayı bozmadan butonun altında açılır */
+    right: 0;                   /* Sağ kenara hizalar */
+    top: 100%;                  /* Boşluk bırakmadan butonun tam altından başlar */
+    width: 240px;               /* Pencere genişliğini 240 piksel yapar */
+    background-color: #ffffff;  /* Arka planını beyaz yapar */
+    border: 1px solid #C5A059;  /* Mat altın çerçeve çizer */
+    padding: 15px;              /* İçeriden 15 piksel boşluk bırakır */
+    font-size: 13px;            /* Yazı boyutunu 13 piksel yapar */
+    z-index: 100;               /* Diğer elemanların üstünde durmasını sağlar */
+}
+
+/* Fare sepet kutusunun üzerine gelince listeyi gösterir */
+.sepet-kutu:hover .sepet-liste {
+    display: block;
+}
+
+/* SEPET İÇİNDEKİ BUTONLAR */
+.buton-onayla {
+    display: block;             /* Satır boyunca uzayan buton yapar */
+    text-align: center;         /* Yazıyı ortalar */
+    text-decoration: none;      /* Alt çizgiyi siler */
+    background-color: #222222;  /* Arka planı koyu antrasit yapar */
+    color: #C5A059;             /* Yazıyı mat altın yapar */
+    padding: 8px;               /* İç boşluk verir */
+    margin-top: 10px;           /* Üstten 10 piksel boşluk bırakır */
+    font-weight: bold;          /* Yazıyı kalın yapar */
+}
+
+.buton-devam {
+    display: block;             /* Satır boyunca uzayan buton yapar */
+    text-align: center;         /* Yazıyı ortalar */
+    text-decoration: none;      /* Alt çizgiyi siler */
+    background-color: #FDFBF7;  /* Arka planı krem yapar */
+    color: #222222;             /* Yazıyı koyu antrasit yapar */
+    border: 1px solid #C5A059;  /* Mat altın çerçeve çizer */
+    padding: 7px;               /* İç boşluk verir */
+    margin-top: 6px;            /* Üstteki butondan 6 piksel ayırır */
+}
+/* KARŞILAMA ALANI (VİTRİN) TASARIMI */
+.vitrin {
+    background-color: #F4EFE4;          /* Sayfanın krem renginden (#FDFBF7) hafifçe ayrılan sıcak bir zemin tonu verir */
+    text-align: center;                 /* İçindeki başlık, açıklama ve butonu yatayda tam ortalar */
+    padding: 25px 20px;                 /* Üst ve alttan 75px, sağ ve soldan 20px iç boşluk vererek ferah bir alan açar */
+    border-bottom: 1px solid #E6DEC8;   /* Vitrin alanının bittiği alt kısma ince bej bir ayırıcı çizgi çeker */
+}
+
+.vitrin h1 {
+    font-size: 28px;            /* Ana slogan başlığının boyutunu 34 piksel yapar */
+    color: #222222;             /* Başlık rengini koyu antrasit yapar */
+    margin-top: 0;              /* Başlığın üstündeki varsayılan boşluğu sıfırlar */
+    margin-bottom: 8px;        /* Altındaki açıklama yazısıyla arasına 12 piksel boşluk koyar */
+    letter-spacing: 1px;        /* Harflerin arasını 1 piksel açarak daha zarif ve modern görünmesini sağlar */
+}
+
+.vitrin p {
+    font-size: 14px;            /* Alt açıklama yazısının boyutunu 15 piksel yapar */
+    color: #555555;             /* Ana başlıktan biraz daha yumuşak görünmesi için koyu gri tonu verir */
+    margin-bottom: 18px;        /* Altındaki buton ile arasına 28 piksel mesafe bırakır */
+}
+
+.vitrin-buton {
+    display: inline-block;      /* Linkin (<a>) hem kendi yazısı kadar yer kaplamasını hem de padding alabilmesini sağlar */
+    background-color: #222222;  /* Butonun arka planını koyu antrasit yapar */
+    color: #C5A059;             /* Buton içindeki yazıyı mat altın yapar */
+    text-decoration: none;      /* Linkin altındaki varsayılan çizgiyi siler */
+    padding: 10px 24px;         /* Üst-alt 12px, sağ-sol 28px iç boşluk vererek şık bir buton ölçüsü oluşturur */
+    font-size: 13px;            /* Buton yazısının boyutunu 14 piksel yapar */
+    font-weight: bold;          /* Yazıyı kalın yapar */
+    transition: 0.3s;           /* Fare üzerine gelince renk değişiminin 0.3 saniyede yumuşak olmasını sağlar */
+}
+
+.vitrin-buton:hover {
+    background-color: #C5A059;  /* Fare butonun üzerine gelince arka planı mat altın rengine çevirir */
+    color: #222222;             /* Fare butonun üzerine gelince yazıyı koyu antrasit yapar */
+}/* ÜRÜNLER BÖLÜMÜ TASARIMI */
+.urunler-bolumu {
+    padding: 30px 40px;         /* Üst-alt 60px, sağ-sol 40px iç boşluk vererek bölümü ferahlatır */
+    text-align: center;         /* "Öne Çıkan Tasarımlar" başlığını ve kart yazılarını ortalar */
+}
+
+.urunler-bolumu h2 {
+    font-size: 24px;            /* Bölüm başlığının boyutunu 28 piksel yapar */
+    color: #222222;             /* Başlık rengini koyu antrasit yapar */
+    margin-top: 0;              /* Üstteki varsayılan boşluğu sıfırlar */
+    margin-bottom: 25px;        /* Altındaki ürün kartlarıyla arasına 40 piksel boşluk koyar */
+    letter-spacing: 0.5px;      /* Harflerin arasını hafifçe açar */
+}
+
+.urun-listesi {
+    display: flex;              /* İçindeki 4 ürün kartını alt alta değil, yan yana dizer */
+    justify-content: center;    /* Yan yana dizilen kartları ekranın ortasına hizalar */
+    gap: 25px;                  /* Her ürün kartının arasına 25 piksel boşluk bırakır */
+    flex-wrap: wrap;            /* Ekran küçülürse kartların sıkışmadan alt satıra geçmesini sağlar */
+}
+
+.urun-kart {
+    width: 240px;                       /* Her bir ürün kartının genişliğini 240 piksel olarak sabitler */
+    background-color: #ffffff;          /* Kartın arka planını temiz beyaz yapar */
+    border: 1px solid #E6DEC8;          /* Kartın etrafına ince bej bir çerçeve çizer */
+    padding: 15px;                      /* İçindeki resim ve yazıların kenarlara yapışmaması için 15px boşluk verir */
+    transition: 0.3s;                   /* Fare üzerine gelince çerçeve rengi değişimini 0.3 saniyede yumuşatır */
+}
+
+.urun-kart:hover {
+    border-color: #C5A059;              /* Fare kartın üzerine gelince çerçeveyi mat altın rengine çevirir */
+}
+
+.urun-kart img {
+    width: 100%;                /* Fotoğrafın genişliğini kartın iç genişliğine (%100) tam yayar */
+    height: 220px;              /* Tüm fotoğrafların aynı hizada durması için yüksekliği 220 piksel sabitler */
+    object-fit: cover;          /* Farklı boyutlardaki fotoğrafların yamulmadan/ezilmeden kutuya oturmasını sağlar */
+}
+
+.urun-kart h3 {
+    font-size: 16px;            /* Ürün adının yazı boyutunu 16 piksel yapar */
+    color: #222222;             /* Yazı rengini koyu antrasit yapar */
+    margin: 14px 0 6px 0;       /* Üstten 14px, alttan 6px boşluk bırakır (sırasıyla: üst, sağ, alt, sol) */
+}
+
+.fiyat {
+    font-size: 15px;            /* Fiyat yazısının boyutunu 15 piksel yapar */
+    font-weight: bold;          /* Fiyatı kalın yazı tipinde gösterir */
+    color: #C5A059;             /* Fiyatı mat altın rengiyle öne çıkarır */
+    margin-top: 0;              /* Üst boşluğu sıfırlar */
+    margin-bottom: 15px;        /* Altındaki "Sepete Ekle" butonuyla arasına 15 piksel boşluk koyar */
+}
+
+.sepete-ekle-btn {
+    display: block;             /* Linki (<a>) kart boyunca uzayan tam genişlikte bir kutu yapar */
+    background-color: #222222;  /* Butonun arka planını koyu antrasit yapar */
+    color: #C5A059;             /* Buton yazısını mat altın yapar */
+    text-decoration: none;      /* Linkin altındaki varsayılan çizgiyi siler */
+    padding: 10px;              /* Butonun dolgun görünmesi için içeriden 10 piksel boşluk verir */
+    font-size: 13px;            /* Yazı boyutunu 13 piksel yapar */
+    font-weight: bold;          /* Yazıyı kalın yapar */
+    transition: 0.3s;           /* Renk değişimini 0.3 saniyede yumuşatır */
+}
+
+.sepete-ekle-btn:hover {
+    background-color: #C5A059;  /* Fare butonun üzerine gelince arka planı mat altın yapar */
+    color: #222222;             /* Fare butonun üzerine gelince yazıyı koyu antrasit yapar */
+}/* ALT BİLGİ (FOOTER) TASARIMI */
+.alt-bilgi {
+    background-color: #222222;  /* En üstteki duyuru bandıyla uyumlu olması için arka planı koyu antrasit yapar */
+    color: #FDFBF7;             /* Genel yazı rengini sitenin krem tonu yapar */
+    padding: 50px 60px 20px 60px; /* Üstten 50px, sağ-soldan 60px, alttan 20px iç boşluk verir */
+    margin-top: 40px;           /* Üstteki ürün kartlarıyla arasına 40 piksel mesafe bırakır */
+}
+
+.footer-icerik {
+    display: flex;                  /* 3 sütunu alt alta değil, yan yana dizer */
+    justify-content: space-between; /* Sütunları sayfa genişliğine eşit aralıklarla yayar */
+    gap: 40px;                      /* Sütunların birbirine çok yaklaşmaması için 40 piksel boşluk koyar */
+    padding-bottom: 30px;           /* Altındaki telif hakkı çizgisiyle arasına 30 piksel boşluk verir */
+    border-bottom: 1px solid #3A3A3A; /* Sütunların altına koyu gri ince bir ayırıcı çizgi çeker */
+}
+
+.footer-sutun {
+    width: 280px;               /* Her bir sütunun genişliğini 280 piksel yaparak yazıların düzenli durmasını sağlar */
+}
+
+.footer-sutun h3 {
+    color: #C5A059;             /* Sütun başlıklarını mat altın rengiyle öne çıkarır */
+    font-size: 16px;            /* Başlık boyutunu 16 piksel yapar */
+    margin-top: 0;              /* Üst boşluğu sıfırlar */
+    margin-bottom: 15px;        /* Altındaki yazılarla arasına 15 piksel boşluk bırakır */
+    letter-spacing: 0.5px;      /* Harflerin arasını hafifçe açar */
+}
+
+.footer-sutun p {
+    font-size: 13px;            /* Açıklama ve iletişim yazılarının boyutunu 13 piksel yapar */
+    line-height: 1.6;           /* Satırların birbirine yapışmaması için satır yüksekliğini artırır */
+    color: #DCD7CD;             /* Saf beyaz yerine gözü yormayan yumuşak açık krem tonu verir */
+    margin: 6px 0;              /* Paragraflar arasına üst-alt 6 piksel boşluk koyar */
+}
+
+.footer-sutun ul {
+    list-style: none;           /* Linklerin başındaki siyah liste noktalarını siler */
+    padding: 0;                 /* Tarayıcının listeye verdiği sol boşluğu sıfırlar */
+    margin: 0;                  /* Dış boşlukları sıfırlar */
+}
+
+.footer-sutun ul li {
+    margin-bottom: 8px;         /* Alt alta sıralanan linklerin arasına 8 piksel boşluk bırakır */
+}
+
+.footer-sutun ul a {
+    text-decoration: none;      /* Linklerin altındaki varsayılan çizgiyi siler */
+    color: #DCD7CD;             /* Link rengini açık krem yapar */
+    font-size: 13px;            /* Yazı boyutunu 13 piksel yapar */
+    transition: 0.3s;           /* Fare üzerine gelince renk geçişini 0.3 saniyede yumuşatır */
+}
+
+.footer-sutun ul a:hover {
+    color: #C5A059;             /* Fare linkin üzerine gelince rengini mat altın yapar */
+}
+
+.footer-alt {
+    text-align: center;         /* Telif hakkı yazısını yatayda tam ortalar */
+    padding-top: 20px;          /* Üstteki çizgiden 20 piksel aşağıda başlatır */
+    font-size: 12px;            /* Telif yazısını 12 piksel yaparak daha kibar gösterir */
+    color: #999999;             /* Orta gri tonda gösterir */
+}
+/* KATEGORİ BAŞLIK ALANI DÜZENLEMESİ y kolye için katogori ve başlık düzenlemesi yaptım  */  
+.kategori-baslik {
+    background-color: #F4EFE4;          /* Sıcak krem arka plan */
+    text-align: center;                 /* Yazıları tam ortalar */
+    padding: 30px 20px;                 /* İç boşluk verir */
+    border-bottom: 1px solid #E6DEC8;   /* Altına ince çizgi çeker */
+}
+
+.yol-haritasi {
+    font-size: 13px;
+    color: #666666;
+    margin: 0 0 10px 0;
+}
+
+.yol-haritasi a {
+    text-decoration: none;      /* Mavi alt çizgiyi kaldırır */
+    color: #C5A059;             /* Mat altın rengi yapar */
+    font-weight: bold;
+}
+
+.kategori-baslik h1 {
+    font-size: 28px;
+    color: #222222;
+    margin: 0;
+}
+
+/* FİLTRELEME VE SIRALAMA ÇUBUĞU TASARIMI */
+.filtre-alani {
+    max-width: 1100px;                  /* Genişliği ürün kartlarıyla hizalı tutar */
+    margin: 25px auto 0 auto;           /* Üstten 25px boşluk bırakır, sağ-sol ortalar */
+    padding: 12px 20px;                 /* Kutunun içine boşluk verir */
+    background-color: #ffffff;          /* Beyaz zemin */
+    border: 1px solid #E6DEC8;          /* İnce bej çerçeve */
+    display: flex;                      /* Sol yazıyı ve sağ kutuları yan yana dizer */
+    justify-content: space-between;     /* Birini en sola, diğerini en sağa yaslar */
+    align-items: center;                /* Dikeyde tam ortalar */
+}
+
+.urun-sayisi {
+    font-size: 13px;
+    color: #666666;
+}
+
+.filtre-secenekleri {
+    display: flex;              /* İki açılır kutuyu yan yana koyar */
+    gap: 12px;                  /* Aralarına 12 piksel boşluk bırakır */
+}
+
+.filtre-kutu {
+    padding: 8px 12px;          /* Kutu içi boşluk */
+    border: 1px solid #C5A059;  /* Mat altın çerçeve */
+    background-color: #FDFBF7;  /* Krem zemin */
+    color: #222222;             /* Koyu antrasit yazı */
+    font-size: 13px;
+    cursor: pointer;            /* Tıklanabilir el işareti */
+    outline: none;              /* Tıklanınca çıkan siyah çerçeveyi gizler */
+}/* Kart içi link düzeni sirius y kolye için */
+.urun-link {
+    text-decoration: none; /*linkin altında çıkan mavi yazıyı sildim*/
+    color: inherit; /*maviyi iptal edip miras almasını sağladım*/
+
+}
+
+/* Yol haritası ve ana kutu hizalaması aynı sınıfa virgül koyarak kurallar yazdım ortak bir şekilde */
+
+.detay-ust-yol, .urun-detay-kapsayici {
+    max-width: 950px; /*kutu genişliği*/
+    margin: 20px auto; /*üst ve alt boslukları*/
+}
+
+/* Ürün detay ana kutusu (Fotoğraf ve yazılar yan yana) */
+.urun-detay-kapsayici {
+    background-color: #ffffff;
+    border: 1px solid #E6DEC8;
+    padding: 35px;
+    display: flex; /*fotoğraf ve yazıyı bir araya getirir*/
+    gap: 40px;
+    align-items: center;
+}
+/*sol taraftaki ürün fotosu*/
+.detay-resim img {
+    width: 380px;
+    display: block; /*tarayıcıdan kaynaklı görünmez bosluğu siler*/
+}
+
+/* Sağ ürün başlığı yazıları */
+.detay-bilgi h1 {
+    margin: 0 0 10px 0;
+    font-size: 26px;
+}
+/*ürün fiyatı*/
+.detay-fiyat {
+    font-size: 20px;
+    font-weight: bold;
+    color: #C5A059;
+    margin: 0 0 15px 0;
+}
+/*ürün açıklmaası ve özellikleri*/
+.detay-aciklama, .detay-ozellikler {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+.detay-ozellikler {
+    padding-left: 18px;/*listedeki maddelerin taşmaması için*/
+}
+
+/* Alt butonlar */
+.detay-butonlar {
+    display: flex;/*sepete ekle ve geri dön butonlarını alt alta değil yan yana dizer*/
+    gap: 12px; /*iki buton arasında 12 piksel boşluk bırakır */
+}
+/*sepet ve geri dön butonunun ortak görünüm ayarları*/
+.detay-sepet-btn, .detay-geri-btn {
+    text-decoration: none;/*linklerdeki alt çizgileri siler*/
+    padding: 10px 24px;/*üst alt boşluk vererek buton formu kazandırır*/
+    font-size: 13px;
+    font-weight: bold; /*yazıyı kalın yapar*/
+    background-color: #222222;
+    color: #C5A059;
+    transition: 0.3s;/* fare üzerine gelince 03 saniyelik renk değişimi*/
+}
+/*sadece geri dön butonun renklerini farklılaştırıyoryz üstteki renkleri ezer bunlar geçerli olur*/
+.detay-geri-btn {
+    background-color: #FDFBF7;
+    color: #222222;
+    border: 1px solid #C5A059;
+}
+/*sepete ekle butonunu fare gelince değişimi hover fare üzerine gelince değişimi için yapılan bir adımdır */
+.detay-sepet-btn:hover {
+    background-color: #C5A059;
+    color: #222222;
+}
+/* =========================================================
+   SEPET, ÖDEME VE SİPARİŞ ONAY (SADELEŞTİRİLMİŞ CSS)
+   ========================================================= */
+
+/* 1. ANA YERLEŞİM (SOL VE SAĞ SÜTUNLAR) */
+.sepet-sayfa-kapsayici {
+    max-width: 1100px;
+    margin: 40px auto;
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.sepet-urunler-alani, .odeme-form-alani { width: 68%; }
+.siparis-ozet-kutu { width: 32%; }
+
+/* 2. ORTAK BEYAZ KUTU STİLİ (Ödeme, Özet ve Onay Kutuları) */
+.odeme-kutu, .siparis-ozet-kutu, .onay-kutusu {
+    background-color: #ffffff;
+    border: 1px solid #E6DEC8;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+/* 3. SEPET TABLOSU */
+.sepet-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #E6DEC8;
+    margin-bottom: 20px;
+}
+
+.sepet-tablo th, .sepet-tablo td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #E6DEC8;
+    font-size: 14px;
+}
+
+.sepet-tablo th { background-color: #F4EFE4; }
+.sepet-urun-bilgi { display: flex; align-items: center; gap: 12px; }
+.sepet-urun-bilgi img { width: 55px; border: 1px solid #E6DEC8; }
+.adet-input { width: 45px; padding: 5px; border: 1px solid #C5A059; text-align: center; }
+
+/* 4. ÖDEME FORMU VE KART ALANI */
+.form-iki-sutun { display: flex; gap: 15px; }
+.form-iki-sutun .form-grup { width: 50%; }
+.form-grup { margin-bottom: 15px; }
+.form-grup label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
+
+.form-grup input, .form-grup select, .form-grup textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D5CCB6;
+    background-color: #FDFBF7;
+    box-sizing: border-box;
+}
+
+.ornek-kart-gorsel {
+    background-color: #222222;
+    color: #C5A059;
+    padding: 18px;
+    border-radius: 8px;
+    max-width: 300px;
+    margin-bottom: 20px;
+}
+
+.kart-alt-bilgi, .ozet-satir { display: flex; justify-content: space-between; font-size: 14px; margin: 10px 0; }
+.form-onay-kutusu { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+
+/* 5. ÖZET, BUTON VE ONAY EKRANI */
+.ucretsiz-yazi { color: #2e7d32; font-weight: bold; }
+.toplam-satir { font-size: 17px; font-weight: bold; color: #C5A059; }
+
+.tam-genislik-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    box-sizing: border-box;
+    border: none;
+    cursor: pointer;
+}
+
+.onay-kutusu { max-width: 550px; margin: 70px auto; text-align: center; }
+.onay-ikon {
+    width: 60px; height: 60px; line-height: 60px;
+    background-color: #C5A059; color: #ffffff;
+    font-size: 30px; border-radius: 50%; margin: 0 auto 20px auto;
+}

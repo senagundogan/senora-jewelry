@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Güvenli Ödeme - Senora Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- EN ÜST DUYURU BANDI -->
+    <div class="ust-bant">
+        256-Bit SSL Güvenli Ödeme | Ücretsiz Kargo
+    </div>
+
+    <!-- ÜST MENÜ ALANI -->
+    <header class="ust-menu">
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.jpg" alt="Senora Jewelry Logo">
+            </a>
+        </div>
+        <div class="sag-alan">
+            <a href="sepet.html" class="detay-geri-btn">← Sepete Dön</a>
+        </div>
+    </header>
+
+    <!-- BAŞLIK ALANI -->
+    <div class="kategori-baslik">
+        <p class="yol-haritasi"><a href="index.html">Ana Sayfa</a> / <a href="sepet.html">Sepetim</a> / Ödeme</p>
+        <h1>Teslimat ve Ödeme Bilgileri</h1>
+    </div>
+
+    <!-- ÖDEME FORMU VE ÖZET ALANI -->
+    <form action="siparis-onay.html" class="sepet-sayfa-kapsayici">
+        
+        <!-- SOL TARAF: TESLİMAT VE KART BİLGİLERİ -->
+        <div class="odeme-form-alani">
+            
+            <!-- 1. Bölüm: Teslimat Adresi -->
+            <div class="odeme-kutu">
+                <h3>1. Teslimat Adresi Bilgileri</h3>
+                
+                <div class="form-iki-sutun">
+                    <div class="form-grup">
+                        <label>Adınız Soyadınız *</label>
+                        <input type="text" placeholder="Örn: Elif Yılmaz" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Telefon Numaranız *</label>
+                        <input type="tel" placeholder="05XX XXX XX XX" required>
+                    </div>
+                </div>
+
+                <div class="form-iki-sutun">
+                    <div class="form-grup">
+                        <label>İl *</label>
+                        <select required>
+                            <option value="">Şehir Seçiniz</option>
+                            <option>İzmir</option>
+                            <option>Eskişehir</option>
+                            <option>İstanbul</option>
+                            <option>Ankara</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label>İlçe *</label>
+                        <input type="text" placeholder="İlçe yazınız" required>
+                    </div>
+                </div>
+
+                <div class="form-grup">
+                    <label>Açık Adres *</label>
+                    <textarea rows="3" placeholder="Mahalle, sokak, bina no ve daire bilgilerinizi yazınız..." required></textarea>
+                </div>
+            </div>
+
+            <!-- 2. Bölüm: Kredi / Banka Kartı Bilgileri -->
+            <div class="odeme-kutu">
+                <h3>2. Kredi / Banka Kartı Bilgileri</h3>
+
+                <div class="ornek-kart-gorsel">
+                    <p class="kart-banka">SENORA PAY • WORLD / BONUS</p>
+                    <p class="kart-no-yazi">**** **** **** 4582</p>
+                    <div class="kart-alt-bilgi">
+                        <span>KART SAHİBİ</span>
+                        <span>12 / 29</span>
+                    </div>
+                </div>
+
+                <div class="form-grup">
+                    <label>Kart Üzerindeki İsim *</label>
+                    <input type="text" placeholder="Kartın ön yüzündeki ad soyad" required>
+                </div>
+
+                <div class="form-grup">
+                    <label>Kart Numarası *</label>
+                    <input type="text" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                </div>
+
+                <div class="form-iki-sutun">
+                    <div class="form-grup">
+                        <label>Son Kullanma Tarihi (Ay / Yıl) *</label>
+                        <input type="text" maxlength="5" placeholder="AA / YY" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Güvenlik Kodu (CVV) *</label>
+                        <input type="password" maxlength="3" placeholder="***" required>
+                    </div>
+                </div>
+
+                <div class="form-onay-kutusu">
+                    <input type="checkbox" id="sozlesme" required>
+                    <label for="sozlesme">Mesafeli Satış Sözleşmesi'ni okudum ve onaylıyorum.</label>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SAĞ TARAF: SİPARİŞ ÖZETİ -->
+        <div class="siparis-ozet-kutu">
+            <h3>Sipariş Özeti (2 Ürün)</h3>
+            <div class="ozet-satir">
+                <span>Sirius Yıldız Y Kolye (1x)</span>
+                <span>350 TL</span>
+            </div>
+            <div class="ozet-satir">
+                <span>Damla İnci Y Kolye (1x)</span>
+                <span>340 TL</span>
+            </div>
+            <hr>
+            <div class="ozet-satir">
+                <span>Kargo:</span>
+                <span class="ucretsiz-yazi">Ücretsiz</span>
+            </div>
+            <div class="ozet-satir toplam-satir">
+                <span>Ödenecek Tutar:</span>
+                <span>690 TL</span>
+            </div>
+
+            <button type="submit" class="detay-sepet-btn tam-genislik-btn buton-sifirla">
+                Ödemeyi Onayla (690 TL)
+            </button>
+        </div>
+
+    </form>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="alt-bilgi">
+        <div class="footer-alt">
+            <p>&copy; 2026 Senora Jewelry - 256-Bit Güvenli Ödeme Altyapısı.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

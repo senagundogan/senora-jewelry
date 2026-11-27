@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Senora Jewellry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ust-bant">
+        Tüm Xuping ve 925 Ayar Gümüş Ürünlerde Ücretsiz Kargo
+    </div>
+<!-- LOGO VE AÇILIR MENÜ ALANI -->
+    <header class="ust-menu">
+        <!-- Sol Taraftaki Logo -->
+        <div class="logo">
+            <a href="index.html"> <!-- # yerine index.html yazarak logoya tıklandığında ana sayfaya dönmesini sağlıyoruz -->
+                <img src="images/logo.jpg" alt="Senora Jewelry Logo">
+            </a>
+        </div>
+
+        <!-- Yanındaki Açılır Kategoriler -->
+        <nav class="menu">
+            <ul>
+                <li class="acilir-menu">
+                    <a href="#">Kolye ▾</a>
+                    <ul class="alt-menu">
+                        <li><a href="y-kolye.html">Y Kolye</a></li>
+                        <li><a href="harf-kolye.html">Harf Kolye</a></li>
+                        <li><a href="zincir-kolye.html">Zincir Kolye</a></li>
+                        <li><a href="baget-kolye.html">Baget Kolye</a></li>
+                    </ul>
+                </li>
+
+                <li class="acilir-menu">
+                    <a href="#">Küpe ▾</a>
+                    <ul class="alt-menu">
+                      <li><a href="halka-kupe.html">Halka Küpe</a></li>
+                        <li><a href="sallantili-kupe.html">Sallantılı Küpe</a></li>
+                        
+                        <li><a href="kikirdak-kupe.html">Kıkırdak Küpe (Ear Cuff)</a></li>
+                    </ul>
+                </li>
+
+                <li class="acilir-menu">
+                    <a href="#">Bileklik ▾</a>
+                    <ul class="alt-menu">
+                        <li><a href="kelepce-bileklik.html">Kelepçe Bileklik</a></li>
+                        <li><a href="su-yolu-bileklik.html">Su Yolu Bileklik</a></li>
+                        
+                        
+                    </ul>
+                </li>
+
+                <li class="acilir-menu">
+                    <a href="#">Yüzük ▾</a>
+                    <ul class="alt-menu">
+                        <li><a href="ayarlanabilir-yuzuk.html">Ayarlanabilir Yüzük</a></li>
+                        
+                        
+                        <li><a href="tamtur-yuzuk.html">Tamtur Yüzük</a></li>
+                    </ul>
+                </li>
+
+                <li class="acilir-menu">
+                    <a href="#">Xuping Serisi ▾</a>
+                    <ul class="alt-menu">
+                       <li><a href="vip-gold-seri.html">VIP Gold Seri</a></li>
+                        <li><a href="gumus-vip-seri.html">Gümüş VIP Seri</a></li>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <!-- SAĞ TARAF: ARAMA VE SEPET -->
+        <div class="sag-alan">
+            
+            <!-- Arama Kutusu -->
+            <div class="arama">
+                <input type="text" placeholder="Ürün ara...">
+                <button>Ara</button>
+            </div>
+
+            <!-- Sepet Kutusu (Menüdeki açılır liste mantığıyla aynı) -->
+         <div class="sepet-kutu">
+                <a href="sepet.html" class="sepet-link">🛒 Sepetim(2)</a>
+                <div class="sepet-liste">
+                    <p><strong>Sepetim (2 Ürün)</strong></p>
+                    <hr>
+                    <p>Sirius Yıldız Y Kolye (1 Adet) - 350 TL</p>
+                    <p>Damla İnci Y Kolye (1 Adet) - 340 TL</p>
+                    <hr>
+                    <p><strong>Toplam: 690 TL</strong></p>
+                    <a href="odeme.html" class="buton-onayla">Sepeti Onayla</a>
+                    <a href="y-kolye.html" class="buton-devam">Alışverişe Devam Et</a>
+                </div>
+            </div>
+</div>
+            </div>
+
+        </div>
+       
+    </header>
+    <!-- KARŞILAMA ALANI (VİTRİN) -->
+    <!-- section: Sayfadaki belirli bir bölümü (örneğin vitrin alanını) gruplamak için kullanılan temel HTML etiketidir -->
+    <section class="vitrin">
+        <h1>Zarafetin Altın & Gümüş Dokunuşu</h1>
+        <p>Günlük şıklığınızı ve özel anlarınızı tamamlayacak zamansız tasarımlar.</p>
+        
+        <!-- href="#urunler": Tıklandığında sayfada id="urunler" olan ürün bölümüne yumuşakça kaydırır -->
+        <a href="#urunler" class="vitrin-buton">Koleksiyonu Keşfet</a>
+    </section>
+    <!-- ÜRÜN KARTLARI BÖLÜMÜ -->
+    <!-- id="urunler": Vitrin butonundaki href="#urunler" linkinin bu bölüme kaymasını sağlar -->
+    <section id="urunler" class="urunler-bolumu">
+        <h2>Öne Çıkan Tasarımlar</h2>
+
+        <!-- 4 ürün kartını yan yana tutacak ana kutu -->
+        <div class="urun-listesi">
+
+            <!-- 1. Vitrin Ürünü -->
+            <div class="urun-kart">
+                <a href="vitrin-damla-kolye.html" class="urun-link">
+                    <img src="images/kolye.jpg" alt="Damla Taşlı Kolye">
+                    <h3>Damla Taşlı Kolye</h3>
+                </a>
+                <p class="fiyat">350 TL</p>
+                <a href="sepet.html" class="sepete-ekle-btn">Sepete Ekle</a>
+            </div>
+
+            <!-- 2. Vitrin Ürünü -->
+            <div class="urun-kart">
+                <a href="vitrin-gumus-kupe.html" class="urun-link">
+                    <img src="images/kupe.jpg" alt="Gümüş Küpe">
+                    <h3>Gümüş Küpe</h3>
+                </a>
+                <p class="fiyat">250 TL</p>
+                <a href="sepet.html" class="sepete-ekle-btn">Sepete Ekle</a>
+            </div>
+
+            <!-- 3. Vitrin Ürünü -->
+            <div class="urun-kart">
+                <a href="vitrin-su-yolu-bileklik.html" class="urun-link">
+                    <img src="images/bileklik.jpg" alt="Su Yolu Bileklik">
+                    <h3>Su Yolu Bileklik</h3>
+                </a>
+                <p class="fiyat">320 TL</p>
+                <a href="sepet.html" class="sepete-ekle-btn">Sepete Ekle</a>
+            </div>
+
+            <!-- 4. Vitrin Ürünü -->
+            <div class="urun-kart">
+                <a href="vitrin-tamtur-yuzuk.html" class="urun-link">
+                    <img src="images/yuzuk.jpg" alt="Tamtur Yüzük">
+                    <h3>Tamtur Yüzük</h3>
+                </a>
+                <p class="fiyat">220 TL</p>
+                <a href="sepet.html" class="sepete-ekle-btn">Sepete Ekle</a>
+            </div>
+
+        </div>
+        </div>
+    </section>
+    <!-- ALT BİLGİ (FOOTER) BÖLÜMÜ -->
+    <!-- footer: Web sayfasının en alt kısmını belirtmek için kullanılan temel HTML etiketidir -->
+    <footer class="alt-bilgi">
+        
+        <!-- 3 sütunu yan yana tutacak ana kutu -->
+        <div class="footer-icerik">
+
+            <!-- 1. Sütun: Marka Tanıtımı -->
+            <div class="footer-sutun">
+                <h3>SENORA JEWELRY</h3>
+                <p>925 ayar gümüş ve özel seri Xuping tasarımlarla zarafeti günlük stilinize taşıyoruz.</p>
+            </div>
+
+            <!-- 2. Sütun: Hızlı Linkler -->
+            <div class="footer-sutun">
+                <h3>Müşteri Hizmetleri</h3>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Kargo ve Teslimat</a></li>
+                    <li><a href="#">İade ve Değişim</a></li>
+                    <li><a href="#">İletişim</a></li>
+                </ul>
+            </div>
+
+            <!-- 3. Sütun: İletişim Bilgileri -->
+            <div class="footer-sutun">
+                <h3>Bize Ulaşın</h3>
+                <p>E-posta: info@senorajewelry.com</p>
+                <p>Çalışma Saatleri: Hafta içi 09:00 - 18:00</p>
+                <p>Instagram: @senorajewelry</p>
+            </div>
+
+        </div>
+
+        <!-- En Alt Telif Hakkı Satırı -->
+        <div class="footer-alt">
+            <!-- &copy; kodu ekranda yuvarlak içindeki © (telif hakkı) işaretini çıkarır -->
+            <p>&copy; 2026 Senora Jewelry - Tüm Hakları Saklıdır.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
